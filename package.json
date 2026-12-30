@@ -1,0 +1,46 @@
+{
+  "name": "magpie-riskguard",
+  "version": "0.1.0",
+  "description": "A conservative Magpie gateway middleware for account cooldowns, retry-risk reduction, and provider health tracking.",
+  "type": "module",
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "opencode",
+    "opencode-plugin",
+    "middleware",
+    "provider"
+  ],
+  "license": "MIT",
+  "magpie": {
+    "middleware": "./index.js",
+    "icon": "https://raw.githubusercontent.com/OWNER/magpie-riskguard/main/icon.svg",
+    "options": {
+      "cooldown429Seconds": {
+        "type": "number",
+        "default": 300,
+        "description": "Cooldown after an observed 429 response, in seconds."
+      },
+      "cooldown403Seconds": {
+        "type": "number",
+        "default": 1800,
+        "description": "Pause an account after an observed 403 response, in seconds."
+      },
+      "cooldown401Seconds": {
+        "type": "number",
+        "default": 600,
+        "description": "Pause an account after an observed 401 response, in seconds."
+      },
+      "maxTrackedAccounts": {
+        "type": "number",
+        "default": 200,
+        "description": "Maximum account health records kept in memory."
+      }
+    }
+  }
+}
